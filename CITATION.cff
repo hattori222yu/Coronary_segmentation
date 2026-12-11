@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this software when using it in your research."
+title: "Coronary Artery Segmentation Pipeline"
+type: software
+authors:
+  - family-names: Hattori
+    given-names: Masayuki
+    affiliation: Yamagata University
+  - family-names: Kinoshita
+    given-names: Daisuke
+    affiliation: Yamagata University
+repository-code: "https://github.com/hattori222yu/Coronary_segmentation"
+keywords:
+  - coronary artery segmentation
+  - coronary CT angiography
+  - nnU-Net
+  - U-Mamba
+  - medical image analysis
+  - deep learning

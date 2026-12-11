@@ -13,7 +13,7 @@ automatic post-processing for coronary artery segmentation in CT images.
 | **One-click inference** | Wraps `nnUNetv2_predict` with GUI-configurable parameters |
 | **Post-processing** | Retains the two largest connected components (LCA / RCA) and resolves intra-component label mixing |
 | **Live log** | Streams inference output in real time |
-| **Cross-platform** | Windows / Linux  |
+| **Cross-platform** | Windows tested; Linux not verified here|
 
 ---
 
@@ -50,16 +50,9 @@ Pre-trained model checkpoints are available on Hugging Face:
 
 🤗 **[Download Checkpoints](https://huggingface.co/mhyu222/coronary-segmentation-nnunet-umamba)**
 
-Download the checkpoints and place them in your model directories:
+Both manuscript models use `checkpoint_best.pth` (owner-confirmed filename; byte-level identity pending SHA-256 comparison). Download the matching model files and plans/dataset metadata from the linked model repository. Use `3d_fullres`, fold `all`, and the corresponding trainer. See [manuscript inference](docs/manuscript_inference.md) for the exact settings. Model weights are subject to separate distribution terms; the MIT code license does not grant rights to the training data or weights.
 
-- `nnUNet/checkpoint_final.pth` → your nnUNet model folder
-- `UMambaBot/checkpoint_final.pth` → your UMambaBot model folder
-
-Then specify each path in `coronary_pipeline_gui.py` when prompted.
-
-
-
-
+---
 
 ## Quick Start
 
@@ -95,7 +88,7 @@ python coronary_pipeline_gui.py
 
 ## GUI Usage
 
-1. **Input folder** — directory containing CT NIfTI files (`case_*.nii.gz`)  
+1. **Input folder** — directory containing CT NIfTI files (`case_XXXX_0000.nii.gz`)  
 2. **Output folder** — pipeline writes two subdirectories here:
    - `raw_predictions/`  — direct `nnUNetv2_predict` output
    - `postprocessed/`    — top-2 connected-component filtered masks
@@ -113,7 +106,7 @@ For each predicted mask:
 
 1. **Binary labeling** — all non-zero voxels are treated as foreground.
 2. **Connected-component analysis** — `scipy.ndimage.label` identifies all components.
-3. **Top-N selection** — the two largest components are retained (LCA and RCA).
+3. **Top-N selection** — the two largest components are retained (not guaranteed to represent one LCA and one RCA).
 4. **Label-mixing correction** — within each retained component, the majority
    semantic label (1 = LCA, 2 = RCA) is assigned to all voxels, correcting
    any erroneous minority-label voxels produced by the network.
@@ -153,3 +146,7 @@ If you use this tool in your research, please cite:
 ## License
 
 MIT License — see `LICENSE` for details.
+
+## Manuscript inference
+
+See [exact inference settings](docs/manuscript_inference.md). GUI defaults are not necessarily identical to the manuscript settings. The two-largest-component heuristic can fail in fragmented vessels or when both retained components have the same majority label. Review output masks.
