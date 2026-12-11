@@ -1,5 +1,14 @@
-*.nii.gz
-*.vtk
 __pycache__/
-.env
+*.py[cod]
+.pytest_cache/
+.venv/
+output/
+*.pth
+*.npz
+
+*.pth
+*.nii
+*.nii.gz
+*.dcm
+*.pickle
 output/

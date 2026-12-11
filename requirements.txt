@@ -1,5 +1,5 @@
-# Coronary Artery Segmentation Pipeline — Python dependencies
-# nnUNet / U-Mamba must be installed separately (see README.md)
+# Coronary Artery Segmentation Pipeline - Python dependencies
+# nnU-Net and U-Mamba must be installed separately (see README.md)
 
 nibabel>=4.0.0
 numpy>=1.23.0

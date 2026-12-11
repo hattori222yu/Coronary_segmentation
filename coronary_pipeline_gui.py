@@ -168,7 +168,7 @@ class App(tk.Tk):
         # --- Fold ---
         tk.Label(self, text="Fold:").grid(
             row=5, column=0, sticky="w", **pad)
-        self._fold_var = tk.StringVar(value="0")
+        self._fold_var = tk.StringVar(value="all")
         tk.Entry(self, textvariable=self._fold_var, width=8).grid(
             row=5, column=1, sticky="w", **pad)
 
